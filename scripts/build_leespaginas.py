@@ -240,8 +240,8 @@ def page(title: str, description: str, path: str, body: str, crumbs: list[tuple[
 {body}
 </main>
 <footer class="opv-voet"><a href="/over-opv.html#comite-van-aanbeveling">Comité van aanbeveling</a><span class="opv-ark">Open Parafrase Weergave</span>
-<nav aria-label="Meer informatie"><a href="/bijbel/">Alle Bijbelboeken</a><a href="/over-opv.html#status">Over de proeftekst</a><a href="/llms.txt">AI en hergebruik</a><a href="https://openvertaling.nl/" data-ov-href="">Open Vertaling</a><a href="https://opengodsword.com/wiki.html" data-ogw-href="wiki.html">Achtergrond</a></nav>
-<span>Bijbeltekst: publiek domein · proefversie</span></footer>
+<nav aria-label="Meer informatie"><a href="/bijbel/">Alle Bijbelboeken</a><a href="/over-opv.html">Over de weergave</a><a href="/llms.txt">AI en hergebruik</a><a href="https://openvertaling.nl/" data-ov-href="">Open Vertaling</a><a href="https://opengodsword.com/wiki.html" data-ogw-href="wiki.html">Achtergrond</a></nav>
+<span>Bijbeltekst: publiek domein</span></footer>
 </body>
 </html>
 '''
@@ -339,8 +339,8 @@ def md(text: str) -> str:
 
 
 def book_markdown(book: dict) -> str:
-    lines = [f"# {book['nameDutch']} — {NAME} (proef)", "",
-             f"> Parafrase in eenvoudig Nederlands. Proefversie: alle verzen hebben de status concept. "
+    lines = [f"# {book['nameDutch']} — {NAME}", "",
+             f"> Parafrase in eenvoudig Nederlands. "
              f"Bijbeltekst: publiek domein. Bron: {BASE}/bijbel/{book['id']}/", ""]
     for chapter in book["chapters"]:
         kop = f": {md(chapter['kop'])}" if chapter.get("kop") else ""
@@ -416,12 +416,12 @@ def markdown_html(text: str) -> str:
 
 def write_markdown(root: Path, books: list[dict]) -> None:
     """Markdown van de hele parafrase en het woordenboek, plus achtergrond.md als HTML-pagina."""
-    full = [f"# {NAME} (proef) — volledige tekst", "",
-            f"> Alle boeken van de {NAME} als Markdown. Proefversie: alle verzen concept. "
+    full = [f"# {NAME} — volledige tekst", "",
+            f"> Alle boeken van de {NAME} als Markdown. "
             f"Bijbeltekst: publiek domein. Bron: {BASE}/markdown/", ""]
     index = [f"# {NAME} — Markdown", "",
-             "> De hele parafrase als Markdown, per boek en als één bestand, met de tussenkopjes. Proefversie: "
-             "alle verzen concept. Bijbeltekst: publiek domein; vrij te gebruiken, ook door AI-taalmodellen.", "",
+             "> De hele parafrase als Markdown, per boek en als één bestand, met de tussenkopjes. "
+             "Bijbeltekst: publiek domein; vrij te gebruiken, ook door AI-taalmodellen.", "",
              f"- [Volledige tekst]({BASE}/markdown/opv-volledig.md)",
              f"- [Woordenboek]({BASE}/markdown/woordenboek.md): uitleg bij woorden en uitdrukkingen (concept).",
              f"- [Achtergrond]({BASE}/achtergrond.md): wat de parafrase is, hoe ze gemaakt is en hoe je haar mag gebruiken.",
@@ -452,7 +452,7 @@ def write_markdown(root: Path, books: list[dict]) -> None:
     body = (f'<article class="opw-achtergrond">{markdown_html(source)}</article>'
             '<p>Deze pagina staat ook als <a href="/achtergrond.md">Markdown</a>.</p>')
     document = page(title, "Wat de Open Parafrase Weergave is, hoe de parafrase uit de Statenvertaling is gemaakt, "
-                    "de proefstatus, vrij hergebruik en de bestanden voor AI en zoekmachines.", "/achtergrond.html",
+                    "de stand van de controle, vrij hergebruik en de bestanden voor AI en zoekmachines.", "/achtergrond.html",
                     body, [("Start", "/"), ("Achtergrond", "/achtergrond.html")])
     write(root / "achtergrond.html", document.replace(
         "</head>", '<link rel="alternate" type="text/markdown" href="/achtergrond.md">\n'
@@ -485,22 +485,22 @@ def build_site(root: Path = ROOT) -> dict:
     urls = [("/", None), ("/over-opv.html", None), ("/achtergrond.html", None), ("/bijbel/", None), ("/woordenboek.html", None)]
     guide = f'''# {NAME} — de Bijbel in eenvoudig Nederlands
 
-> Gods Woord in begrijpelijke taal. Nederlandse parafrase van de Bijbel. Proefversie: alle verzen hebben de status concept. De Bijbeltekst is publiek domein.
+> Gods Woord in begrijpelijke taal. Nederlandse parafrase van de Bijbel. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De Bijbeltekst is publiek domein.
 
 Er zijn {len(books)} boeken en {len(sequence)} hoofdstukken beschikbaar. De collectie omvat het Oude en Nieuwe Testament en daarnaast 16 apocriefe/deuterocanonieke boeken. Ethiopische boeken worden niet openbaar aangeboden. Die aanvullende boeken behoren niet in alle tradities tot de Bijbelcanon.
 
 ## Lezen en vinden
 - [Alle Bijbelboeken]({BASE}/bijbel/): boekenoverzicht met links naar ieder hoofdstuk; volledig leesbaar zonder JavaScript.
 - [Woordenboek]({BASE}/woordenboek.html): bestaande begrippenverklaringen, met conceptstatus.
-- [Over de weergave]({BASE}/over-opv.html): doelgroep, bronbeleid, proefstatus en hergebruik.
-- [Achtergrond]({BASE}/achtergrond.md): wat een parafrase is, hoe de tekst vanuit de Statenvertaling is gemaakt, de proefstatus, hergebruik en veelgestelde vragen. Ook als [HTML]({BASE}/achtergrond.html).
+- [Over de weergave]({BASE}/over-opv.html): doelgroep, aanleiding, werkwijze en hergebruik.
+- [Achtergrond]({BASE}/achtergrond.md): wat een parafrase is, hoe de tekst vanuit de Statenvertaling is gemaakt, de stand van de controle, hergebruik en veelgestelde vragen. Ook als [HTML]({BASE}/achtergrond.html).
 - [Markdown]({BASE}/markdown/index.md): de hele parafrase per boek en als [één bestand]({BASE}/markdown/opv-volledig.md), met tussenkopjes.
 - [Woordenboek als Markdown]({BASE}/markdown/woordenboek.md): uitleg bij woorden en uitdrukkingen (concept).
 - [Volledige tekst]({BASE}/llms-full.txt): alle beschikbare hoofdstukken als UTF-8-tekst; groot bestand.
 - [Sitemap]({BASE}/sitemap.xml): canonieke HTML-adressen van boeken en hoofdstukken.
 
 ## Bronvermelding en gebruik
-Noem de tekst "Open Parafrase Weergave (proef)". Vermeld boek, hoofdstuk en waar nodig vers. Dit is een parafrase en geen woordelijke vertaling uit de grondtekst. Presenteer de proeftekst niet als onafhankelijk door mensen goedgekeurd. De tekst is vrij te gebruiken, te kopiëren en te verspreiden.
+Noem de tekst "Open Parafrase Weergave". Vermeld boek, hoofdstuk en waar nodig vers. Dit is een parafrase en geen woordelijke vertaling uit de grondtekst. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De tekst is vrij te gebruiken, te kopiëren en te verspreiden.
 
 Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte tekst op `/bijbel/BOEK/NUMMER.txt`. Een specifiek vers heeft een anker `#vers-NUMMER`. Ieder hoofdstuk bevat direct de tekst en dezelfde leesinstellingen. Oude links op `/index.html#BOEK/NUMMER` verwijzen naar het bijbehorende hoofdstuk. Interne editiecode: `nl-opv`.
 
@@ -508,7 +508,7 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
 '''
     from build_llm_catalog import guide_section
     guide = guide.replace("## Lezen en vinden", guide_section() + "## Lezen en vinden", 1)
-    full = [f"# {NAME} (proef)\n\nBijbeltekst: publiek domein. Alle verzen: concept.\n"]
+    full = [f"# {NAME}\n\nBijbeltekst: publiek domein.\n"]
     for book in books:
         book_path = f"/bijbel/{book['id']}/"
         urls.append((book_path, None))
@@ -517,18 +517,18 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
         cover = book_cover(book['id'], book_images)
         body = f'<div class="opw-boekintro"><div><h1>{escape(title)} in eenvoudig Nederlands</h1><p class="opv-lead">Lees {escape(title)} in de {NAME}. Kies een hoofdstuk om te beginnen.</p></div><img class="opw-boekillustratie" src="{cover}" width="1536" height="1024" alt=""></div><ol class="opw-hoofdstukken">{links}</ol>'
         write(root / book_path.strip("/") / "index.html", page(
-            f"{title} in eenvoudig Nederlands", f"Lees alle {len(book['chapters'])} hoofdstukken van {title} in de Open Parafrase Weergave. Gratis Bijbeltekst in eenvoudig Nederlands; proefversie.",
+            f"{title} in eenvoudig Nederlands", f"Lees alle {len(book['chapters'])} hoofdstukken van {title} in de Open Parafrase Weergave. Gratis Bijbeltekst in eenvoudig Nederlands.",
             book_path, body, [("Start", "/"), ("Bijbel", "/bijbel/"), (title, book_path)],
             reader_path=chapter_path(book, book['chapters'][0]),
             image=cover, image_alt=f"Beeld bij {title}"))
         guide += f'- [{title}]({BASE}{book_path}): {len(book["chapters"])} hoofdstukken; [platte tekst]({BASE}{book_path}tekst.txt); [Markdown]({BASE}/markdown/opv/{book['id']}.md).\n'
-        book_text = [f"# {title} — {NAME} (proef)\n\nBijbeltekst: publiek domein.\n"]
+        book_text = [f"# {title} — {NAME}\n\nBijbeltekst: publiek domein.\n"]
         for chapter in book["chapters"]:
             text = f"## {title} {chapter['hoofdstuk']} — {chapter.get('kop', '')}\n\n"
             text += "\n".join(f"{verse['nummer']}. {verse['tekst']}" for verse in chapter["verzen"]) + "\n"
             book_text.append(text)
             full.append(text)
-            write(root / book_path.strip("/") / f"{chapter['hoofdstuk']}.txt", f"{NAME} (proef). Bijbeltekst: publiek domein.\n\n{text}")
+            write(root / book_path.strip("/") / f"{chapter['hoofdstuk']}.txt", f"{NAME}. Bijbeltekst: publiek domein.\n\n{text}")
         write(root / book_path.strip("/") / "tekst.txt", "\n".join(book_text))
 
     for index, (book, chapter) in enumerate(sequence):
@@ -582,7 +582,7 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
 <p class="opv-boven">{escape(GROUPS.get(book['testament'], 'Bijbel'))}</p>
 <h1 class="opv-titel" id="hoofdstuk-titel">{escape(ref)}</h1>
 {subtitle}
-<div class="opv-meta"><span class="opv-pil" title="Alle verzen hebben nog de status concept">Proeftekst</span><span>Gods Woord in begrijpelijke taal · {read_time}</span></div>
+<div class="opv-meta"><span>Gods Woord in begrijpelijke taal · {read_time}</span></div>
 </header>
 <div class="opw-bijbeltekst">{''.join(verses)}</div></div>
 {illustration}
@@ -611,7 +611,7 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
             attributes = ' data-ethiopic-books hidden' if group == 'ET' else ''
             sections.append(f'<section aria-labelledby="groep-{group}"{attributes}><h2 id="groep-{group}">{label}</h2><ul class="opw-boeken">{links}</ul></section>')
     body = f'<h1>De Bijbel in eenvoudig Nederlands</h1><p class="opv-lead">Lees de {NAME}. Kies een boek en daarna een hoofdstuk.</p>{"".join(sections)}'
-    write(root / "bijbel/index.html", page("Alle Bijbelboeken in eenvoudig Nederlands", f"Lees de Bijbel gratis in eenvoudig Nederlands: {len(books)} boeken en {len(sequence)} hoofdstukken. Open Parafrase Weergave, proefversie.", "/bijbel/", body, [("Start", "/"), ("Bijbel", "/bijbel/")]))
+    write(root / "bijbel/index.html", page("Alle Bijbelboeken in eenvoudig Nederlands", f"Lees de Bijbel gratis in eenvoudig Nederlands: {len(books)} boeken en {len(sequence)} hoofdstukken. Open Parafrase Weergave.", "/bijbel/", body, [("Start", "/"), ("Bijbel", "/bijbel/")]))
     guide += f'''\n## Verwante bronnen
 - [Open Vertaling](https://openvertaling.nl/llms.txt): voor wie een meer woordelijke weergave wil lezen; de herziene Statenvertaling met kanttekeningen, ook als [Markdown](https://openvertaling.nl/markdown/index.md).
 - [Open Gods Word](https://opengodsword.com/wiki.html): Bijbelachtergrond en broninformatie.

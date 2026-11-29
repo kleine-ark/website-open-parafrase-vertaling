@@ -4,7 +4,7 @@ Beheer van de bezoekersstatistieken: [Google Analytics en meet-ID](docs/analytic
 
 ![Logo van Open Parafrase Weergave](images/branding/open-parafrase-weergave-logo-horizontal.svg)
 
-Gods Woord in begrijpelijke taal. **Proef**: alle verzen hebben de status *concept*.
+Gods Woord in begrijpelijke taal. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.
 
 **[Lees op open-parafrase-weergave.nl](https://open-parafrase-weergave.nl)**
 

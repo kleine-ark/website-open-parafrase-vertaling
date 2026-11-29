@@ -61,7 +61,7 @@ def test_volledige_tekst_metadata_en_navigatie(tmp_path):
     assert 'id="vers-1"' in first
     assert '<h1 class="opv-titel" id="hoofdstuk-titel">Genesis 1</h1>' in first
     assert '<p class="opv-hoofdstuktitel opw-hoofdstuktitel">Het begin</p>' in first
-    assert "Proeftekst" in first
+    assert "Proeftekst" not in first
     assert '<base href="/">' in first
     assert 'id="sidebar-right"' in first
     assert 'js/app.js' in first

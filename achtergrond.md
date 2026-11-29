@@ -1,6 +1,6 @@
 # Achtergrond van de Open Parafrase Weergave
 
-> De Open Parafrase Weergave (OPW) vertelt de Bijbel na in eenvoudig, hedendaags Nederlands. De tekst is publiek domein: vrij te gebruiken, te kopiëren en te verspreiden. Het is een proefversie: alle verzen hebben nog de status concept.
+> De Open Parafrase Weergave (OPW) vertelt de Bijbel na in eenvoudig, hedendaags Nederlands. De tekst is publiek domein: vrij te gebruiken, te kopiëren en te verspreiden. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.
 
 ## Wat is de Open Parafrase Weergave?
 
@@ -26,13 +26,13 @@ De OPW is bedoeld om naast een vertaling te gebruiken: om een hoofdstuk eerst al
 
 Een parafrase voegt geen eigen theologische uitleg toe. Waar de bron meerdere lezingen toelaat, kiest de OPW niet ongemerkt één uitleg, maar volgt zij de bron en laat zij de spanning zo veel mogelijk staan.
 
-## Status: proefversie
+## Stand van de controle
 
-Alle verzen hebben de status **concept**: ze zijn nagekeken, maar nog niet onafhankelijk door mensen goedgekeurd. Presenteer de tekst daarom niet als goedgekeurde Bijbeltekst. Reacties zijn welkom: selecteer in de lezer een stukje tekst en kies de reactieknop.
+AI wordt gebruikt als hulpmiddel bij het opstellen en controleren van de tekst. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. Net als de [Open Vertaling](https://openvertaling.nl/over-ov.html) is het een poging: een lastig project met veel afwegingen. Reacties zijn welkom: selecteer in de lezer een stukje tekst en kies de reactieknop.
 
 ## Vrij te gebruiken
 
-De tekst van de OPW is publiek domein. Je mag hem zonder toestemming gebruiken, kopiëren, bewerken en verspreiden, ook in druk, apps en software, en ook voor AI-taalmodellen. Noem bij citaten bij voorkeur "Open Parafrase Weergave (proef)" met boek, hoofdstuk en vers, zodat lezers de nieuwste tekst kunnen vinden.
+De tekst van de OPW is publiek domein. Je mag hem zonder toestemming gebruiken, kopiëren, bewerken en verspreiden, ook in druk, apps en software, en ook voor AI-taalmodellen. Noem bij citaten bij voorkeur "Open Parafrase Weergave" met boek, hoofdstuk en vers, zodat lezers de nieuwste tekst kunnen vinden.
 
 ## Gegevens en bestanden
 
@@ -53,4 +53,4 @@ De tekst van de OPW is publiek domein. Je mag hem zonder toestemming gebruiken, 
 
 **Waarom staan er apocriefe en Ethiopische boeken in?** Ze geven achtergrond bij de Bijbel en worden in sommige tradities gelezen. Ze horen niet in alle tradities bij de canon.
 
-**Mag ik de tekst gebruiken?** Ja, de tekst is publiek domein. Vermeld wel dat het om een proefversie gaat.
+**Mag ik de tekst gebruiken?** Ja, de tekst is publiek domein. Vermeld bij voorkeur de naam Open Parafrase Weergave met boek, hoofdstuk en vers.

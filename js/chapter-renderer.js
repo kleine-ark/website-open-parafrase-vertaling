@@ -526,16 +526,12 @@ const ChapterRenderer = {
             ? Opties.transformOPV(App._escapeStrongHtml(titelTekst)) : App._escapeStrongHtml(titelTekst);
         const meta = document.createElement('div');
         meta.className = 'opv-meta';
-        const pil = document.createElement('span');
-        pil.className = 'opv-pil';
-        pil.textContent = 'Proeftekst';
-        pil.title = 'Alle verzen hebben nog de status concept';
         const uitleg = document.createElement('span');
         const bron = document.createElement('span');
         bron.className = 'opv-meta-bron';
         bron.textContent = 'Gods Woord in begrijpelijke taal · ';
         uitleg.append(bron, this._leestijd(chapter));
-        meta.append(pil, uitleg);
+        meta.append(uitleg);
         kop.append(boven, titel);
         if (titelTekst) kop.appendChild(ondertitel);
         kop.appendChild(meta);

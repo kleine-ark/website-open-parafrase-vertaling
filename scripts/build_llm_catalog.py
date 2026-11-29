@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITION = "opw"
 BASE = "https://open-parafrase-weergave.nl"
 NAME = "Open Parafrase Weergave"
-STATUS = "concept; proefversie"
+STATUS = "controle in uitvoering"
 LICENSE = {"id": "public-domain", "name": "publiek domein (verklaring van de uitgever)",
            "url": "https://open-parafrase-weergave.nl/over-opv.html"}
 
@@ -52,7 +52,7 @@ def build_catalog(root=ROOT, output=None, books=None):
                "kind": "parafrase" if EDITION == "opw" else "herziening van de Statenvertaling"}
     catalog = {"schemaVersion": 1, "edition": edition, "license": LICENSE,
                "source": {"url": BASE + "/", "description": "Gepubliceerde tekst van deze editie; geen vergelijkingsteksten"},
-               "citation": "Boek hoofdstuk:vers (" + NAME + (" (proef)" if EDITION == "opw" else "") + ")",
+               "citation": "Boek hoofdstuk:vers (" + NAME + "" + ")",
                "books": []}
     seen_books = set()
     for book in books:
@@ -77,7 +77,7 @@ def build_catalog(root=ROOT, output=None, books=None):
                 seen_verses.add(n)
                 item = {"id": f"urn:{EDITION}:{book['id']}:{number}:{n}", "book": book["id"],
                         "chapter": number, "verse": n, "text": verse["text"],
-                        "citation": f"{book['name']} {number}:{n} ({NAME}{' (proef)' if EDITION == 'opw' else ''})",
+                        "citation": f"{book['name']} {number}:{n} ({NAME})",
                         "url": page + (f"#vers-{n}" if EDITION == "opw" else f"#v{n}")}
                 if EDITION == "ov":
                     item["notes"] = verse.get("notes", [])
@@ -108,13 +108,13 @@ def guide_section():
 
 1. Lees de [machineleesbare catalogus]({BASE}/data/llm/index.json). Die bevat precies de 82 openbare boeken, namen, echte hoofdstuknummers en downloadlinks per hoofdstuk.
 2. Haal alleen het benodigde hoofdstuk op, bijvoorbeeld [Johannes 3 als JSON]({BASE}/data/llm/johannes/3.json). Dit is een kleine UTF-8-download zonder vergelijkingsteksten.
-3. Gebruik `verses[].text` als tekst en `verses[].citation` met `verses[].url` als bronverwijzing. Voorbeeld: [Johannes 3:16 ({NAME}{' (proef)' if EDITION == 'opw' else ''})]({BASE}/bijbel/johannes/3.html#{anchor}).
+3. Gebruik `verses[].text` als tekst en `verses[].citation` met `verses[].url` als bronverwijzing. Voorbeeld: [Johannes 3:16 ({NAME})]({BASE}/bijbel/johannes/3.html#{anchor}).
 
 Schema versie 1: de index heeft `edition`, `source`, `version`, `license` en `books[].chapters[]` met `chapter`, `json`, `url`, `verseCount`, `version`. Een hoofdstuk heeft `edition`, `license`, `version`, `book`, `bookName`, `chapter`, `url`, `verses`. Elk vers heeft `id`, `book`, `chapter`, `verse`, `text`, `citation`, `url`{' en `notes` (uitsluitend herziene OV-kanttekeningen)' if EDITION == 'ov' else ''}. Getallen zijn JSON-nummers. `id` is een vaste URN, bijvoorbeeld `urn:{EDITION}:johannes:3:16`; `version` is een inhoudshash, geen verzonnen publicatiedatum. Citeer de HTML-verslink; gebruik de JSON-link voor ophalen.
 
 De licentie geldt voor de tekst van deze editie: {LICENSE['name']} ({LICENSE['url']}). Neem geen rechten voor afbeeldingen, woordenboeken, grondtekstdata of andere edities aan op basis van deze tekstlicentie. Ethiopische boeken staan niet in deze openbare collectie.
 
-Houd de bronnen apart: [Open Vertaling](https://openvertaling.nl/llms.txt) is de nagekeken herziening van de Statenvertaling met herziene kanttekeningen; [Open Parafrase Weergave](https://open-parafrase-weergave.nl/llms.txt) is een parafrase in eenvoudig Nederlands met proef-/conceptstatus; [Open Gods Word](https://opengodsword.com/llms.txt) biedt wiki, achtergrond en broninformatie. Schrijf bij een citaat de werkelijke editie erbij.
+Houd de bronnen apart: [Open Vertaling](https://openvertaling.nl/llms.txt) is de nagekeken herziening van de Statenvertaling met herziene kanttekeningen; [Open Parafrase Weergave](https://open-parafrase-weergave.nl/llms.txt) is een parafrase in eenvoudig Nederlands waarvan de controle nog loopt; [Open Gods Word](https://opengodsword.com/llms.txt) biedt wiki, achtergrond en broninformatie. Schrijf bij een citaat de werkelijke editie erbij.
 
 '''
 
