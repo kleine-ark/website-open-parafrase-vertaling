@@ -1,0 +1,69 @@
+name: Doorverwijzing open-woord.nl
+
+# Handmatig starten via Actions. Installeert deploy/nginx-open-woord.conf op de
+# server: eerst alleen poort 80 zodat certbot het certificaat kan halen, daarna
+# het hele bestand. Opnieuw draaien is veilig; een bestaand certificaat blijft.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      PORT: ${{ vars.DEPLOY_PORT }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Vertrouw de serversleutel
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Kopieer de configuratie
+        run: |
+          # Alleen het eerste serverblok (poort 80) voor de certificaataanvraag.
+          sed -n '/^server {/,/^}/{p;/^}/q}' deploy/nginx-open-woord.conf > http-only.conf
+          scp -P "$PORT" deploy/nginx-open-woord.conf http-only.conf "$DEPLOY_USER@$HOST:/tmp/"
+
+      - name: Installeer certificaat en doorverwijzing
+        run: |
+          ssh -p "$PORT" "$DEPLOY_USER@$HOST" bash -s <<'EOF'
+          set -euo pipefail
+          CONF=/etc/nginx/sites-available/open-woord.nl
+          LINK=/etc/nginx/sites-enabled/open-woord.nl
+          if [ ! -f /etc/letsencrypt/live/open-woord.nl/fullchain.pem ]; then
+            install -m 644 /tmp/http-only.conf "$CONF"
+            ln -sfn "$CONF" "$LINK"
+            nginx -t
+            systemctl reload nginx
+            certbot certonly --webroot -w /var/www/open-parafrase-weergave.nl \
+              -d open-woord.nl -d www.open-woord.nl \
+              --non-interactive --agree-tos --register-unsafely-without-email
+          fi
+          install -m 644 /tmp/nginx-open-woord.conf "$CONF"
+          ln -sfn "$CONF" "$LINK"
+          nginx -t
+          systemctl reload nginx
+          rm -f /tmp/nginx-open-woord.conf /tmp/http-only.conf
+          EOF
+
+      - name: Controleer de doorverwijzing
+        run: |
+          for url in http://open-woord.nl/bijbel/ https://open-woord.nl/bijbel/ https://www.open-woord.nl/bijbel/; do
+            location=$(curl -sI "$url" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2}')
+            echo "$url -> $location"
+            [ "$location" = "https://open-parafrase-weergave.nl/bijbel/" ]
+          done
