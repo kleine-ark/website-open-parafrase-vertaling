@@ -13,7 +13,7 @@ const Opties = {
         versnummers: 'uit',      // 'aan' | 'uit'
         citaten: 'aan',          // 'aan' | 'uit' — citaatmarkering en sprekerkleuren
         otSheol: 'dodenrijk',    // 'dodenrijk' (OT-context, modern) | 'hel' (SV-traditioneel)
-        thema: 'auto',           // 'auto' (systeem) | 'licht' | 'donker'
+        thema: 'licht',          // 'licht' (standaard) | 'donker' | 'systeem' (volgt het apparaat)
         arabischeNamen: 'uit',   // 'uit' (Nederlandse namen) | 'aan' (Musa, Ibrahim, Isa …) — alleen OV-tekst
         jezusNaam: 'nl',         // 'nl' (Jezus Christus) | 'hebreeuws' (Yeshua HaMashiach) | 'koranisch' (Isa) | 'arabisch' (Yasūʿ al-Masīḥ)
         geoMarkeren: 'uit',      // 'uit' | 'aan' — geografische locaties in de tekst markeren (Torah)

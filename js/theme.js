@@ -13,8 +13,10 @@
     }
 
     function apply(choice) {
-        if (choice !== 'licht' && choice !== 'donker') choice = 'auto';
-        var theme = choice === 'auto'
+        // Licht is de standaard. 'systeem' volgt het apparaat; de oude waarde
+        // 'auto' was vaak alleen de bewaarde standaard en telt daarom als licht.
+        if (choice !== 'donker' && choice !== 'systeem') choice = 'licht';
+        var theme = choice === 'systeem'
             ? (global.matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht')
             : choice;
         document.documentElement.dataset.theme = theme;
@@ -45,7 +47,7 @@
 
     global.OVTheme = { apply: apply, toggle: toggle };
     try {
-        apply(readOptions().thema ?? 'auto');
+        apply(readOptions().thema ?? 'licht');
     } catch (error) {
         console.error('[Theme] Thema-instellingen konden niet worden geladen.', error);
     }

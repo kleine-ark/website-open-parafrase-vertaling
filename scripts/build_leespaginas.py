@@ -21,14 +21,13 @@ GROUPS = {"OT": "Oude Testament", "NT": "Nieuwe Testament",
 THEME_CANVAS = '''<style id="opw-theme-canvas">
 :root { --opv-paper:#fbf8f2; --opv-ink:#1b2b38; color-scheme:light; }
 :root[data-theme="donker"] { --opv-paper:#0f1c27; --opv-ink:#e7e1d4; color-scheme:dark; }
-@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --opv-paper:#0f1c27; --opv-ink:#e7e1d4; color-scheme:dark; } }
 html,body { background:var(--opv-paper); color:var(--opv-ink); }
 </style>
 <script>
 (function () {
-    var choice = 'auto';
-    try { var saved = JSON.parse(localStorage.getItem('sv2026_vertaalopties')); if (saved && (saved.thema === 'licht' || saved.thema === 'donker')) choice = saved.thema; } catch (_) {}
-    document.documentElement.dataset.theme = choice === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht') : choice;
+    var choice = 'licht';
+    try { var saved = JSON.parse(localStorage.getItem('sv2026_vertaalopties')); if (saved && (saved.thema === 'donker' || saved.thema === 'systeem')) choice = saved.thema; } catch (_) {}
+    document.documentElement.dataset.theme = choice === 'systeem' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht') : choice;
 })();
 </script>'''
 IMAGE = "/images/psalm-23-herder.webp"
@@ -221,7 +220,7 @@ def page(title: str, description: str, path: str, body: str, crumbs: list[tuple[
 <meta name="twitter:image" content="{BASE}{escape(image, quote=True)}">
 <meta name="twitter:image:alt" content="{escape(image_alt, quote=True)}">
 <script type="application/ld+json">{schema_json({'@context': 'https://schema.org', '@graph': graph})}</script>
-<script src="/js/theme.js"></script>
+<script src="/js/theme.js?v=2"></script>
 <script src="/js/sites.js" defer></script>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">

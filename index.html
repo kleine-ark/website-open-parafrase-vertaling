@@ -6,17 +6,16 @@
     <style id="opw-theme-canvas">
     :root { --opv-paper:#fbf8f2; --opv-ink:#1b2b38; color-scheme:light; }
     :root[data-theme="donker"] { --opv-paper:#0f1c27; --opv-ink:#e7e1d4; color-scheme:dark; }
-    @media (prefers-color-scheme:dark) { :root:not([data-theme]) { --opv-paper:#0f1c27; --opv-ink:#e7e1d4; color-scheme:dark; } }
     html,body { background:var(--opv-paper); color:var(--opv-ink); }
     </style>
     <script>
     (function () {
-        var choice = 'auto';
-        try { var saved = JSON.parse(localStorage.getItem('sv2026_vertaalopties')); if (saved && (saved.thema === 'licht' || saved.thema === 'donker')) choice = saved.thema; } catch (_) {}
-        document.documentElement.dataset.theme = choice === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht') : choice;
+        var choice = 'licht';
+        try { var saved = JSON.parse(localStorage.getItem('sv2026_vertaalopties')); if (saved && (saved.thema === 'donker' || saved.thema === 'systeem')) choice = saved.thema; } catch (_) {}
+        document.documentElement.dataset.theme = choice === 'systeem' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht') : choice;
     })();
     </script>
-    <script src="/js/theme.js"></script>
+    <script src="/js/theme.js?v=2"></script>
     <script src="/js/sites.js"></script>
     <!-- Zonder #boek/hoofdstuk opent het startscherm; meteen zetten, zodat de lezer niet eerst knippert. -->
     <script>if (!location.hash) document.documentElement.classList.add('opv-startscherm');</script>
@@ -612,7 +611,7 @@
                         <img class="option-icon" loading="lazy" src="images/iconen/instellingen/thema.png" alt="" aria-hidden="true">
                         <span><strong>Thema</strong></span>
                         <span class="option-segmented">
-                            <label><input type="radio" name="opt-thema" data-optie="thema" value="auto"><span>Auto</span></label>
+                            <label><input type="radio" name="opt-thema" data-optie="thema" value="systeem"><span>Auto</span></label>
                             <label><input type="radio" name="opt-thema" data-optie="thema" value="licht"><span>Licht</span></label>
                             <label><input type="radio" name="opt-thema" data-optie="thema" value="donker"><span>Nacht</span></label>
                         </span>
@@ -961,7 +960,7 @@
     <script src="js/begrippen.js"></script>
     <script src="js/tags.js"></script>
     <script src="js/optie-maten.js"></script>
-    <script src="js/opties.js?v=0.38.7"></script>
+    <script src="js/opties.js?v=0.38.8"></script>
     <script src="js/tekstweergave.js"></script>
     <script src="js/assets.js"></script>
     <script src="js/audio-available.js"></script>

@@ -66,12 +66,14 @@ def test_dark_links_and_gold_button_have_readable_colors(browser):
 @pytest.mark.parametrize("saved,system,expected", [
     ('{"thema":"donker"}', "light", "donker"),
     ('{"thema":"licht"}', "dark", "licht"),
-    ('{"thema":"auto"}', "dark", "donker"),
-    (None, "dark", "donker"),
-    ('invalid-json', "dark", "donker"),
-    ('{"thema":"unknown"}', "dark", "donker"),
-    ('null', "dark", "donker"),
-    ('blocked-storage', "dark", "donker"),
+    ('{"thema":"systeem"}', "dark", "donker"),
+    ('{"thema":"systeem"}', "light", "licht"),
+    ('{"thema":"auto"}', "dark", "licht"),
+    (None, "dark", "licht"),
+    ('invalid-json', "dark", "licht"),
+    ('{"thema":"unknown"}', "dark", "licht"),
+    ('null', "dark", "licht"),
+    ('blocked-storage', "dark", "licht"),
     (None, "light", "licht"),
 ])
 def test_canvas_has_theme_before_external_resources(browser, source, delayed_theme, saved, system, expected):
@@ -93,7 +95,7 @@ def test_canvas_has_theme_before_external_resources(browser, source, delayed_the
     def respond(route):
         if route.request.is_navigation_request():
             route.fulfill(body=document, content_type="text/html")
-        elif route.request.url.endswith('/js/theme.js') or '/css/' in route.request.url:
+        elif '/js/theme.js' in route.request.url or '/css/' in route.request.url:
             if holding and (delayed_theme or '/css/' in route.request.url):
                 pending.append(route)
             else:
