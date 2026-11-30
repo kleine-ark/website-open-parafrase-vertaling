@@ -1,10 +1,10 @@
-# Achtergrond van de Open Parafrase Weergave
+# Achtergrond van Open Woord
 
-> De Open Parafrase Weergave (OPW) vertelt de Bijbel na in eenvoudig, hedendaags Nederlands. De tekst is publiek domein: vrij te gebruiken, te kopiëren en te verspreiden. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.
+> Open Woord (voorheen Open Parafrase Weergave) vertelt de Bijbel na in eenvoudig, hedendaags Nederlands. De tekst is publiek domein: vrij te gebruiken, te kopiëren en te verspreiden. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.
 
-## Wat is de Open Parafrase Weergave?
+## Wat is Open Woord?
 
-De OPW is een parafrase van de Bijbel: geen woordelijke vertaling, maar een weergave die de gedachte en de samenhang van de tekst volgt in gewone taal. De maatstaf is een lezer van zestien jaar die de Bijbel voor het eerst of opnieuw wil lezen.
+Open Woord is een parafrase van de Bijbel: geen woordelijke vertaling, maar een weergave die de gedachte en de samenhang van de tekst volgt in gewone taal. De maatstaf is een lezer van zestien jaar die de Bijbel voor het eerst of opnieuw wil lezen.
 
 De collectie omvat het Oude en het Nieuwe Testament, de apocriefe boeken en enkele Ethiopische boeken: Henoch, Jubileeën, de drie boeken Meqabyan en 4 Baruch. Die aanvullende boeken behoren niet in alle tradities tot de Bijbelcanon; ze staan erbij als achtergrond en voor wie ze wil lezen.
 
@@ -14,7 +14,7 @@ Lees de tekst op [open-parafrase-weergave.nl](https://open-parafrase-weergave.nl
 
 Een vertaling probeert zo dicht mogelijk bij de woorden van de grondtekst te blijven. Een parafrase vertelt na wat er staat, in de woorden die een lezer van nu gebruikt. Dat maakt de tekst toegankelijk, maar ook minder letterlijk. Wie wil weten wat er precies staat, leest verder in de [Open Vertaling](https://openvertaling.nl/), een vrije herziening van de Statenvertaling met de kanttekeningen.
 
-De OPW is bedoeld om naast een vertaling te gebruiken: om een hoofdstuk eerst als geheel te begrijpen, om voor te lezen, of om iemand die nog nooit een Bijbel heeft gelezen op weg te helpen.
+Open Woord is bedoeld om naast een vertaling te gebruiken: om een hoofdstuk eerst als geheel te begrijpen, om voor te lezen, of om iemand die nog nooit een Bijbel heeft gelezen op weg te helpen.
 
 ## Hoe de tekst gemaakt is
 
@@ -24,7 +24,7 @@ De OPW is bedoeld om naast een vertaling te gebruiken: om een hoofdstuk eerst al
 - **Vastgelegde keuzes**: lastige passages en redactionele keuzes staan in een besluitregister, met de bronlezingen en de afweging.
 - **Begrippen**: woorden die uitleg nodig hebben, zoals *offer* of *uitspansel*, zijn gekoppeld aan een begrippenlijst.
 
-Een parafrase voegt geen eigen theologische uitleg toe. Waar de bron meerdere lezingen toelaat, kiest de OPW niet ongemerkt één uitleg, maar volgt zij de bron en laat zij de spanning zo veel mogelijk staan.
+Een parafrase voegt geen eigen theologische uitleg toe. Waar de bron meerdere lezingen toelaat, kiest Open Woord niet ongemerkt één uitleg, maar volgt het de bron en laat het de spanning zo veel mogelijk staan.
 
 ## Stand van de controle
 
@@ -32,7 +32,7 @@ AI wordt gebruikt als hulpmiddel bij het opstellen en controleren van de tekst. 
 
 ## Vrij te gebruiken
 
-De tekst van de OPW is publiek domein. Je mag hem zonder toestemming gebruiken, kopiëren, bewerken en verspreiden, ook in druk, apps en software, en ook voor AI-taalmodellen. Noem bij citaten bij voorkeur "Open Parafrase Weergave" met boek, hoofdstuk en vers, zodat lezers de nieuwste tekst kunnen vinden.
+De tekst van Open Woord is publiek domein. Je mag hem zonder toestemming gebruiken, kopiëren, bewerken en verspreiden, ook in druk, apps en software, en ook voor AI-taalmodellen. Noem bij citaten bij voorkeur "Open Woord" met boek, hoofdstuk en vers, zodat lezers de nieuwste tekst kunnen vinden.
 
 ## Gegevens en bestanden
 
@@ -49,8 +49,8 @@ De tekst van de OPW is publiek domein. Je mag hem zonder toestemming gebruiken, 
 
 ## Veelgestelde vragen
 
-**Is de OPW een Bijbelvertaling?** Nee, een parafrase: een navertelling in eenvoudige taal. Gebruik voor studie een vertaling, zoals de Open Vertaling.
+**Is Open Woord een Bijbelvertaling?** Nee, een parafrase: een navertelling in eenvoudige taal. Gebruik voor studie een vertaling, zoals de Open Vertaling.
 
 **Waarom staan er apocriefe en Ethiopische boeken in?** Ze geven achtergrond bij de Bijbel en worden in sommige tradities gelezen. Ze horen niet in alle tradities bij de canon.
 
-**Mag ik de tekst gebruiken?** Ja, de tekst is publiek domein. Vermeld bij voorkeur de naam Open Parafrase Weergave met boek, hoofdstuk en vers.
+**Mag ik de tekst gebruiken?** Ja, de tekst is publiek domein. Vermeld bij voorkeur de naam Open Woord met boek, hoofdstuk en vers.

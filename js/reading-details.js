@@ -132,6 +132,12 @@
     function definitionImage(layout, entry) {
         const aside = layout.querySelector('.opw-sidecar');
         if (!aside) return;
+        // In de rechterkolom staat het begripbeeld al bij zijn eigen uitleg.
+        if (aside.querySelector(':scope > .opw-uitleg-kaart')) {
+            aside.classList.remove('toont-begripbeeld');
+            aside.querySelector(':scope > .opw-definition-image')?.remove();
+            return;
+        }
         const previous = aside.querySelector(':scope > .opw-definition-image');
         const url = sourceUrl(entry.naslag?.afbeelding, true);
         if (previous?.dataset.source === url) return;
@@ -239,6 +245,46 @@
         return item;
     }
 
+    /* Breed scherm: alle uitleg van het hoofdstuk staat in de rechterkolom,
+       elk woord bij het vers waar het eerst voorkomt, tussen de beelden. */
+    function explanationColumn(layout) {
+        const aside = layout.querySelector('.opw-sidecar');
+        if (!aside) return;
+        const wide = window.matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)').matches;
+        const unique = new Map();
+        if (wide) layout.querySelectorAll('.opw-leeskolom .verse-cell .opw-word-link').forEach(link => {
+            const data = linkedWords.get(link);
+            if (data && !unique.has(data.entry.woord)) unique.set(data.entry.woord, { ...data, verse: Number(link.closest('.verse-row')?.dataset.verse) || 1 });
+        });
+        const signature = [...unique.keys()].join('|');
+        if (aside.dataset.columnWords === signature) return;
+        aside.dataset.columnWords = signature;
+        aside.querySelectorAll(':scope > .opw-uitleg-kaart, :scope > .opw-uitleg-bron').forEach(card => card.remove());
+        if (!unique.size) return;
+        unique.forEach(({ entry, book, chapter, verse }) => {
+            const card = node('section', 'opw-uitleg-kaart');
+            card.dataset.word = entry.woord;
+            card.style.order = verse * 2 + 1;
+            const heading = node('h2');
+            const detailUrl = sourceUrl(entry.naslag?.url);
+            if (detailUrl) {
+                const link = node('a', '', entry.woord);
+                link.href = detailUrl;
+                heading.append(link);
+            } else heading.textContent = entry.woord;
+            card.append(heading, node('p', '', explanationText(entry)));
+            const figure = termMedia(entry).querySelector('figure');
+            if (figure) card.append(figure);
+            aside.append(card);
+        });
+        const [{ book, chapter }] = unique.values();
+        const credit = node('p', 'opw-word-source opw-uitleg-bron', 'Uitleg uit ');
+        const source = node('a', '', 'Open Gods Word');
+        source.href = `${origin}/index.html#${encodeURIComponent(book)}/${chapter}`;
+        credit.append(source, ' · concept');
+        aside.append(credit);
+    }
+
     function showExplanation(link, reveal = false) {
         const data = linkedWords.get(link);
         const layout = link.closest('.opw-leesindeling');
@@ -248,6 +294,7 @@
             previous.classList.remove('is-reading-word');
             previous.removeAttribute('aria-describedby');
         });
+        layout.querySelectorAll('.opw-uitleg-kaart').forEach(card => card.classList.toggle('is-huidig', card.dataset.word === data.entry.woord));
         link.classList.add('is-reading-word');
         link.setAttribute('aria-describedby', panel.id);
         const shown = explanationWindow(layout, link);
@@ -390,6 +437,7 @@
             cell.dataset.liveWords = 'true';
         });
         arrangeHelp(layout);
+        explanationColumn(layout);
         followReading();
     }
 
@@ -457,7 +505,7 @@
     document.addEventListener('opv:hoofdstuk-getoond', enhance);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => {
-        root.querySelectorAll('.opw-leesindeling').forEach(arrangeHelp);
+        root.querySelectorAll('.opw-leesindeling').forEach(layout => { arrangeHelp(layout); explanationColumn(layout); });
         onScroll();
     }, { passive: true });
     document.getElementById('content')?.addEventListener('scroll', onScroll, { passive: true });

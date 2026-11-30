@@ -20,13 +20,14 @@ def main():
     books = public_books()
     destination = ROOT / 'downloads'
     destination.mkdir(exist_ok=True)
-    introduction = ('# Open Parafrase Weergave\n\n'
+    introduction = ('# Open Woord\n\n'
+                    'Voorheen Open Parafrase Weergave.\n\n'
                     'Volledige openbare leesuitgave: 82 boeken. Parafrase in eenvoudig Nederlands.\n\n'
                     'Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.\n\n'
                     'Bijbeltekst: publiek domein (CC0). Vrij te gebruiken, te kopiëren en te verspreiden.\n'
                     'https://creativecommons.org/publicdomain/zero/1.0/deed.nl\n\n'
                     'Bron: https://open-parafrase-weergave.nl/\n\n'
-                    'Citeerwijze: Open Parafrase Weergave, boek hoofdstuk:vers.\n\n')
+                    'Citeerwijze: Open Woord, boek hoofdstuk:vers.\n\n')
     markdown = introduction + '\n'.join(book_markdown(book) for book in books)
     write(destination / 'open-parafrase-weergave.md', markdown)
     build_pdf(books, destination / 'open-parafrase-weergave.pdf', ROOT)

@@ -88,16 +88,16 @@ def build_pdf(books, output=OUTPUT, root=ROOT):
     contents = ParagraphStyle('contents', parent=small, spaceAfter=2, leading=14)
     date = datetime.date.today().isoformat()
     version = 'leesuitgave'
-    story = [Spacer(1, 70), Paragraph('Open Parafrase Weergave', title), Paragraph('Volledige leesuitgave', bookstyle),
-             Paragraph('Parafrase in eenvoudig Nederlands. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.', body), Spacer(1, 24),
+    story = [Spacer(1, 70), Paragraph('Open Woord', title), Paragraph('Volledige leesuitgave', bookstyle),
+             Paragraph('Voorheen Open Parafrase Weergave.', small), Paragraph('Parafrase in eenvoudig Nederlands. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.', body), Spacer(1, 24),
              Paragraph(f"{counts['boeken']} boeken · {counts['hoofdstukken']} hoofdstukken · {counts['verzen']} verzen", small),
              Paragraph(f'Uitgave {html.escape(version)} · {date}', small),
              Paragraph('Zonder kanttekeningen en afbeeldingen.', small), PageBreak(),
              Paragraph('Over deze uitgave', bookstyle),
-             Paragraph('Deze PDF bevat alle beschikbare hoofdstukken van de 82 openbare boeken van de Open Parafrase Weergave, inclusief de apocriefe boeken. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. Dit is een parafrase. De plaats van aanvullende boeken in de Bijbelcanon verschilt per traditie.', body),
+             Paragraph('Deze PDF bevat alle beschikbare hoofdstukken van de 82 openbare boeken van Open Woord, inclusief de apocriefe boeken. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. Dit is een parafrase. De plaats van aanvullende boeken in de Bijbelcanon verschilt per traditie.', body),
              Spacer(1, 12), Paragraph('CC0 / publiek domein', chapterstyle),
              Paragraph('De Bijbeltekst mag vrij worden gebruikt, gekopieerd, bewerkt en verspreid, voor elk doel. Bronvermelding is niet verplicht. Deze PDF bevat geen extern beeldmateriaal.', body),
-             Paragraph('Voorgestelde bronvermelding: Open Parafrase Weergave, boek hoofdstuk:vers, uitgave '+html.escape(version)+', '+date+', https://open-parafrase-weergave.nl.', small),
+             Paragraph('Voorgestelde bronvermelding: Open Woord, boek hoofdstuk:vers, uitgave '+html.escape(version)+', '+date+', https://open-parafrase-weergave.nl.', small),
              Paragraph('Bron: <link href="https://open-parafrase-weergave.nl" color="#143247">open-parafrase-weergave.nl</link>. Licentie: <link href="https://creativecommons.org/publicdomain/zero/1.0/" color="#143247">CC0 1.0</link>. De inhoudsopgave en de bladwijzers van de PDF openen de boeken en hoofdstukken.', small), PageBreak(),
              Paragraph('Inhoud', bookstyle)]
     for book, chapters in selected:
@@ -112,15 +112,15 @@ def build_pdf(books, output=OUTPUT, root=ROOT):
                 story.append(Paragraph(f'<super><font size="8">{number}</font></super> {safe}', body))
 
     def footer(canvas, doc):
-        canvas.setTitle('Open Parafrase Weergave - volledige leesuitgave')
-        canvas.setAuthor('Open Parafrase Weergave')
+        canvas.setTitle('Open Woord - volledige leesuitgave')
+        canvas.setAuthor('Open Woord')
         canvas.setSubject(f'CC0 / publiek domein; {date}; {counts["boeken"]} boeken; zonder kanttekeningen')
-        canvas.setCreator('Open Parafrase Weergave')
+        canvas.setCreator('Open Woord')
         canvas.setFont('OV', 9)
         canvas.setFillColor(colors.HexColor('#666666'))
         canvas.drawCentredString(A5[0]/2, 25, str(doc.page))
         if doc.page > 2:
-            canvas.drawString(38, A5[1]-25, 'Open Parafrase Weergave')
+            canvas.drawString(38, A5[1]-25, 'Open Woord')
 
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)

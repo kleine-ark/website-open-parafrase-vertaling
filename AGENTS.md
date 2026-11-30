@@ -2,7 +2,7 @@
 
 ## Google Analytics behouden
 
-Deze repository publiceert **Open Parafrase Weergave** op `open-parafrase-weergave.nl`.
+Deze repository publiceert **Open Woord** op `open-parafrase-weergave.nl`.
 De GA4-meet-ID is **`G-ECBHJXXSEM`**. De bronconfiguratie staat in
 `js/analytics.js`; de beheer- en testinstructies staan in [docs/analytics.md](docs/analytics.md).
 

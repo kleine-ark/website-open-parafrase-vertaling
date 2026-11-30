@@ -1,14 +1,16 @@
-# Open Parafrase Weergave (OPW)
+# Open Woord
+
+*Voorheen Open Parafrase Weergave.*
 
 Beheer van de bezoekersstatistieken: [Google Analytics en meet-ID](docs/analytics.md).
 
-![Logo van Open Parafrase Weergave](images/branding/open-parafrase-weergave-logo-horizontal.svg)
+![Logo van Open Woord](images/branding/open-parafrase-weergave-logo-horizontal.svg)
 
 Gods Woord in begrijpelijke taal. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door.
 
 **[Lees op open-parafrase-weergave.nl](https://open-parafrase-weergave.nl)**
 
-De Open Parafrase Weergave geeft Gods Woord weer in begrijpelijke, hedendaagse taal. De parafrase is in ontwikkeling: de leeseditie toont de concepttekst met zoeken, leesinstellingen en illustraties bij de boeken en hoofdstukken.
+Open Woord geeft Gods Woord weer in begrijpelijke, hedendaagse taal. De parafrase is in ontwikkeling: de leeseditie toont de concepttekst met zoeken, leesinstellingen en illustraties bij de boeken en hoofdstukken.
 
 ![Illustratie bij het boek Genesis](images/boeken/genesis.webp)
 
@@ -30,6 +32,10 @@ Certbot vernieuwt het certificaat automatisch. Serverconfiguratiewijzigingen wor
 apart geïnstalleerd in `/etc/nginx/sites-available/open-parafrase-weergave.nl`,
 getest met `nginx -t` en geactiveerd met `systemctl reload nginx`.
 
+`open-woord.nl` en `www.open-woord.nl` sturen voorlopig met een 301 door naar
+het hoofddomein. Die configuratie en de installatiestappen staan in
+`deploy/nginx-open-woord.conf`.
+
 De oude repository `kleine-ark/open-parafrase-weergave` publiceert niet meer.
 Bronbestanden voor redactie, ontwikkelinstructies, scripts, tests en hostingconfiguratie
 worden door de deployment uitgesloten; de leeseditie gaat wel naar de website.
@@ -38,7 +44,7 @@ worden door de deployment uitgesloten; de leeseditie gaat wel naar de website.
 
 | Site | Repo | Inhoud |
 |---|---|---|
-| [Open Parafrase Weergave](https://open-parafrase-weergave.nl) | deze repo | de parafrase in concept |
+| [Open Woord](https://open-parafrase-weergave.nl) | deze repo | de parafrase in concept |
 | [Open Vertaling](https://openvertaling.nl) | `website-open-bijbelvertaling` | de herziene Statenvertaling met kanttekeningen |
 | [Open Gods Word](https://opengodsword.com) | `website-open-gods-woord` | encyclopedie, kaarten, woordenboeken en broninformatie |
 

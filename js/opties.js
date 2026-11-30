@@ -6,7 +6,7 @@ const Opties = {
 
     DEFAULTS: {
         godsnaam: 'yhwh',          // 'ov' (JAHWEH) | 'klassiek' (HEERE) | 'jehovah' (Jehovah) | 'yehovah' (Yehováh) | 'jhwh' (יהוה) | 'yhwh' (YHWH)
-        godsnaamOPV: 'yhwh',    // Open Parafrase Weergave: 'heere' (zoals geschreven) | 'jahweh' | 'jehovah' | 'yehovah' | 'jhwh' | 'yhwh'
+        godsnaamOPV: 'yhwh',    // Open Woord: 'heere' (zoals geschreven) | 'jahweh' | 'jehovah' | 'yehovah' | 'jhwh' | 'yhwh'
         heereNT: 'heere',        // NT-aanspreektitel (Kurios): 'heere' (OSV) | 'here' (Heere → Here)
         kolomLayout: 'naast',    // 'naast' (parallelle kolom) | 'eronder' (nieuwe regel onder OV2026)
         boekvolgorde: 'canoniek',// 'canoniek' | 'tenach' | 'chronologisch' | 'auteur' | 'lengte'
@@ -662,7 +662,7 @@ const Opties = {
     },
 
     /**
-     * De Godsnaam in de Open Parafrase Weergave. Die tekst schrijft HEERE, dus
+     * De Godsnaam in Open Woord. Die tekst schrijft HEERE, dus
      * dit werkt andersom dan transformOV: HEERE is de bron, JAHWEH de keuze.
      * Een eigen optie, omdat de OPV een andere brontekst heeft dan de OV.
      *

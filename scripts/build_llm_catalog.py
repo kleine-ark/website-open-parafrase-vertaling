@@ -12,7 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = "opw"
 BASE = "https://open-parafrase-weergave.nl"
-NAME = "Open Parafrase Weergave"
+NAME = "Open Woord"
 STATUS = "controle in uitvoering"
 LICENSE = {"id": "public-domain", "name": "publiek domein (verklaring van de uitgever)",
            "url": "https://open-parafrase-weergave.nl/over-opv.html"}
@@ -114,7 +114,7 @@ Schema versie 1: de index heeft `edition`, `source`, `version`, `license` en `bo
 
 De licentie geldt voor de tekst van deze editie: {LICENSE['name']} ({LICENSE['url']}). Neem geen rechten voor afbeeldingen, woordenboeken, grondtekstdata of andere edities aan op basis van deze tekstlicentie. Ethiopische boeken staan niet in deze openbare collectie.
 
-Houd de bronnen apart: [Open Vertaling](https://openvertaling.nl/llms.txt) is de nagekeken herziening van de Statenvertaling met herziene kanttekeningen; [Open Parafrase Weergave](https://open-parafrase-weergave.nl/llms.txt) is een parafrase in eenvoudig Nederlands waarvan de controle nog loopt; [Open Gods Word](https://opengodsword.com/llms.txt) biedt wiki, achtergrond en broninformatie. Schrijf bij een citaat de werkelijke editie erbij.
+Houd de bronnen apart: [Open Vertaling](https://openvertaling.nl/llms.txt) is de nagekeken herziening van de Statenvertaling met herziene kanttekeningen; [Open Woord](https://open-parafrase-weergave.nl/llms.txt) is een parafrase in eenvoudig Nederlands waarvan de controle nog loopt; [Open Gods Word](https://opengodsword.com/llms.txt) biedt wiki, achtergrond en broninformatie. Schrijf bij een citaat de werkelijke editie erbij.
 
 '''
 

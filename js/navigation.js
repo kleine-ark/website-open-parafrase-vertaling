@@ -35,7 +35,7 @@ const Navigation = {
     _updateDocument(bookId, chapter) {
         const title = document.querySelector('#verses-container h1')?.textContent || `${bookId} ${chapter}`;
         const url = new URL(this.chapterUrl(bookId, chapter), location.origin).href;
-        document.title = `${title} | Open Parafrase Weergave`;
+        document.title = `${title} | Open Woord`;
         const canonical = document.querySelector('link[rel="canonical"]');
         if (canonical) canonical.href = url;
         const description = document.querySelector('.verse-cell.col-2026')?.textContent.trim().slice(0, 200) || title;

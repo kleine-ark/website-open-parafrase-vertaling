@@ -9,7 +9,7 @@
     var config = {
         hostname: 'open-parafrase-weergave.nl',
         measurementId: 'G-ECBHJXXSEM',
-        siteName: 'Open Parafrase Weergave',
+        siteName: 'Open Woord',
         bibleBooks: {} // De geldige boek- en hoofdstuknummers staan hieronder.
     };
     config.bibleBooks = {"1koningen":[1,22],"1kronieken":[1,29],"1samuel":[1,31],"2koningen":[1,25],"2kronieken":[1,36],"2samuel":[1,24],"amos":[1,9],"daniel":[1,12],"deuteronomium":[1,34],"esther":[1,10],"exodus":[1,40],"ezechiel":[1,48],"ezra":[1,10],"genesis":[1,50],"habakuk":[1,3],"haggai":[1,2],"hooglied":[1,8],"hosea":[1,14],"jeremia":[1,52],"jesaja":[1,66],"job":[1,42],"jona":[1,4],"jozua":[1,24],"joel":[1,3],"klaagliederen":[1,5],"leviticus":[1,27],"maleachi":[1,4],"micha":[1,7],"nahum":[1,3],"nehemia":[1,13],"numeri":[1,36],"obadja":[1,1],"prediker":[1,12],"psalmen":[1,150],"richteren":[1,21],"ruth":[1,4],"spreuken":[1,31],"zacharia":[1,14],"zefanja":[1,3],"1johannes":[1,5],"1korinthiers":[1,16],"1petrus":[1,5],"1tessalonicensen":[1,5],"1timotheus":[1,6],"2johannes":[1,1],"2korinthiers":[1,13],"2petrus":[1,3],"2tessalonicensen":[1,3],"2timotheus":[1,4],"3johannes":[1,1],"efeziers":[1,6],"filemon":[1,1],"filippenzen":[1,4],"galaten":[1,6],"handelingen":[1,28],"hebreeen":[1,13],"jakobus":[1,5],"johannes":[1,21],"judas":[1,1],"kolossenzen":[1,4],"lukas":[1,24],"markus":[1,16],"mattheus":[1,28],"openbaring":[1,22],"romeinen":[1,16],"titus":[1,3],"1makkabeeen":[1,16],"2makkabeeen":[1,15],"3ezra":[1,9],"3makkabeeen":[1,7],"4ezra":[1,16],"baruch":[1,6],"belenddedraak":[1,1],"boekderwijsheid":[1,19],"estherapocrief":[10,16],"gebedvanazaria":[1,1],"gebedvanmanasse":[1,1],"gezangindevuuroven":[1,1],"jezussirach":[1,51],"judith":[1,16],"susanna":[1,1],"tobit":[1,14]};

@@ -1,5 +1,5 @@
 // De strook met zustersites staat letterlijk gelijk in de drie sites (Open
-// Vertaling, Open Gods Woord, Open Parafrase Weergave). Hetzelfde testbestand
+// Vertaling, Open Gods Woord, Open Woord). Hetzelfde testbestand
 // staat in alle drie; het toetst het blok in js/topnav.js van deze repo.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -37,12 +37,12 @@ test('de eigen site roept de strook aan met zijn eigen sleutel', () => {
 });
 
 test('de drie sites staan in dezelfde volgorde, de eigen site gemarkeerd', () => {
-    for (const [huidig, naam] of [['ov', 'Open Vertaling'], ['ogw', 'Open Gods Word'], ['opv', 'Open Parafrase Weergave']]) {
+    for (const [huidig, naam] of [['ov', 'Open Vertaling'], ['ogw', 'Open Gods Word'], ['opv', 'Open Woord']]) {
         const { el, stijl } = strook(huidig);
         assert.equal(el.id, 'ka-fam');
         assert.equal(el['aria-label'], 'Zustersites');
         const namen = [...el.innerHTML.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => m[1]);
-        assert.deepEqual(namen, ['Open Vertaling', 'Open Gods Word', 'Open Parafrase Weergave']);
+        assert.deepEqual(namen, ['Open Vertaling', 'Open Gods Word', 'Open Woord']);
         assert.match(el.innerHTML, new RegExp('<a href="index.html" aria-current="page">' + naam + '</a>'));
         assert.equal((el.innerHTML.match(/aria-current/g) || []).length, 1);
         assert.equal(stijl.length, 1, 'de opmaak komt één keer mee');

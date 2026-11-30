@@ -45,12 +45,25 @@
     }
 
     function arrangeImages(layout) {
-        const placement = 'inline';
+        // Breed scherm: alle beelden onder elkaar in de rechterkolom, die met
+        // de tekst meescrolt. Smal scherm: elk beeld bij zijn vers in de tekst.
+        const wide = window.matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)').matches;
+        const placement = wide ? 'kolom' : 'inline';
         if (layout.dataset.imagePlacement === placement) return;
         const gallery = layout.querySelector('.opw-hoofdstukbeelden');
         const rows = [...layout.querySelectorAll('.verse-row')];
         const figures = [...layout.querySelectorAll('.opw-hoofdstukbeeld')];
         if (!gallery || !rows.length) return;
+        if (wide) {
+            figures.sort((a, b) => Number(a.dataset.verse) - Number(b.dataset.verse)).forEach((figure, index) => {
+                figure.style.order = Number(figure.dataset.verse) * 2;
+                gallery.append(figure);
+                if (index) figure.querySelector('img').loading = 'lazy';
+            });
+            layout.dataset.imagePlacement = placement;
+            return;
+        }
+        figures.forEach(figure => figure.style.order = '');
         // Groepeer per vers zodat meerdere beelden bij hetzelfde vers hun volgorde behouden.
         const anchors = new Map();
         figures.forEach((figure, index) => {

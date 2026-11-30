@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 BASE = "https://open-parafrase-weergave.nl"
-NAME = "Open Parafrase Weergave"
+NAME = "Open Woord"
 GROUPS = {"OT": "Oude Testament", "NT": "Nieuwe Testament",
           "AP": "Apocriefe boeken", "ET": "Ethiopische boeken"}
 # Het canvas staat al goed terwijl de externe scripts en stijlen nog laden.
@@ -225,21 +225,21 @@ def page(title: str, description: str, path: str, body: str, crumbs: list[tuple[
 <script src="/js/sites.js" defer></script>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/opv.css?v=1.0.18">
+<link rel="stylesheet" href="/css/opv.css?v=1.0.21">
 <link rel="stylesheet" href="/css/leespaginas.css?v=1.0.4">
 </head>
 <body class="opw-statisch">
 <a class="opw-skip" href="{escape(path)}#inhoud">Direct naar de inhoud</a>
 <header class="opw-sitekop" id="topnav">
-<a class="opv-merk" href="/" aria-label="{NAME}, naar de startpagina"><img class="opw-logo opw-logo--dark" src="/images/branding/open-parafrase-weergave-logo-horizontal.svg?v=20261024" alt="{NAME}" width="238" height="70"><img class="opw-logo opw-logo--light" src="/images/branding/open-parafrase-weergave-logo-horizontal-light.svg?v=20261024" alt="" width="238" height="70"></a>
+<a class="opv-merk" href="/" aria-label="{NAME}, naar de startpagina"><img class="opw-logo opw-logo--dark" src="/images/branding/open-parafrase-weergave-logo-horizontal.svg?v=20261130" alt="{NAME}" width="238" height="70"><img class="opw-logo opw-logo--light" src="/images/branding/open-parafrase-weergave-logo-horizontal-light.svg?v=20261130" alt="" width="238" height="70"></a>
 <nav aria-label="Hoofdmenu"><a href="/bijbel/">Alle boeken</a><a href="{escape(reader_path)}">Lezen</a><a href="/over-opv.html">Over OPW</a></nav>
 </header>
-<script src="/js/topnav.js?v=0.39.2"></script>
+<script src="/js/topnav.js?v=0.39.3"></script>
 <main class="opv-pagina" id="inhoud" tabindex="-1">
 <nav class="opw-kruimels" aria-label="Broodkruimelpad">{breadcrumb}</nav>
 {body}
 </main>
-<footer class="opv-voet"><a href="/over-opv.html#comite-van-aanbeveling">Comité van aanbeveling</a><span class="opv-ark">Open Parafrase Weergave</span>
+<footer class="opv-voet"><a href="/over-opv.html#comite-van-aanbeveling">Comité van aanbeveling</a><span class="opv-ark">Open Woord</span>
 <nav aria-label="Meer informatie"><a href="/bijbel/">Alle Bijbelboeken</a><a href="/over-opv.html">Over de weergave</a><a href="/llms.txt">AI en hergebruik</a><a href="https://openvertaling.nl/" data-ov-href="">Open Vertaling</a><a href="https://opengodsword.com/wiki.html" data-ogw-href="wiki.html">Achtergrond</a></nav>
 <span>Bijbeltekst: publiek domein</span></footer>
 </body>
@@ -325,8 +325,8 @@ def integrated_reader(template: str, document: str, path: str) -> str:
     return head + '''<link rel="stylesheet" href="/css/verification.css">
 <link rel="stylesheet" href="/css/verwijzing-popup.css">
 <link rel="stylesheet" href="/css/print.css" media="print">
-<script src="/js/reading-support.js?v=7" defer></script>
-<script src="/js/reading-details.js?v=12" defer></script>
+<script src="/js/reading-support.js?v=8" defer></script>
+<script src="/js/reading-details.js?v=13" defer></script>
 <link rel="stylesheet" href="/css/reading-genealogy.css?v=3">
 <script src="/js/reading-genealogy.js?v=4" defer></script>
 <noscript><style>#mobile-footer-nav,#chapter-footer,.chapter-swipe-nav {display:none!important}</style></noscript>
@@ -451,7 +451,7 @@ def write_markdown(root: Path, books: list[dict]) -> None:
     title = re.search(r"^# (.+)$", source, re.M).group(1)
     body = (f'<article class="opw-achtergrond">{markdown_html(source)}</article>'
             '<p>Deze pagina staat ook als <a href="/achtergrond.md">Markdown</a>.</p>')
-    document = page(title, "Wat de Open Parafrase Weergave is, hoe de parafrase uit de Statenvertaling is gemaakt, "
+    document = page(title, "Wat Open Woord is, hoe de parafrase uit de Statenvertaling is gemaakt, "
                     "de stand van de controle, vrij hergebruik en de bestanden voor AI en zoekmachines.", "/achtergrond.html",
                     body, [("Start", "/"), ("Achtergrond", "/achtergrond.html")])
     write(root / "achtergrond.html", document.replace(
@@ -485,7 +485,7 @@ def build_site(root: Path = ROOT) -> dict:
     urls = [("/", None), ("/over-opv.html", None), ("/achtergrond.html", None), ("/bijbel/", None), ("/woordenboek.html", None)]
     guide = f'''# {NAME} — de Bijbel in eenvoudig Nederlands
 
-> Gods Woord in begrijpelijke taal. Nederlandse parafrase van de Bijbel. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De Bijbeltekst is publiek domein.
+> Voorheen Open Parafrase Weergave. Gods Woord in begrijpelijke taal. Nederlandse parafrase van de Bijbel. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De Bijbeltekst is publiek domein.
 
 Er zijn {len(books)} boeken en {len(sequence)} hoofdstukken beschikbaar. De collectie omvat het Oude en Nieuwe Testament en daarnaast 16 apocriefe/deuterocanonieke boeken. Ethiopische boeken worden niet openbaar aangeboden. Die aanvullende boeken behoren niet in alle tradities tot de Bijbelcanon.
 
@@ -500,7 +500,7 @@ Er zijn {len(books)} boeken en {len(sequence)} hoofdstukken beschikbaar. De coll
 - [Sitemap]({BASE}/sitemap.xml): canonieke HTML-adressen van boeken en hoofdstukken.
 
 ## Bronvermelding en gebruik
-Noem de tekst "Open Parafrase Weergave". Vermeld boek, hoofdstuk en waar nodig vers. Dit is een parafrase en geen woordelijke vertaling uit de grondtekst. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De tekst is vrij te gebruiken, te kopiëren en te verspreiden.
+Noem de tekst "Open Woord". Vermeld boek, hoofdstuk en waar nodig vers. Dit is een parafrase en geen woordelijke vertaling uit de grondtekst. Grote delen van de parafrase zijn al nagekeken; de controle en verbetering gaan door. De tekst is vrij te gebruiken, te kopiëren en te verspreiden.
 
 Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte tekst op `/bijbel/BOEK/NUMMER.txt`. Een specifiek vers heeft een anker `#vers-NUMMER`. Ieder hoofdstuk bevat direct de tekst en dezelfde leesinstellingen. Oude links op `/index.html#BOEK/NUMMER` verwijzen naar het bijbehorende hoofdstuk. Interne editiecode: `nl-opv`.
 
@@ -517,7 +517,7 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
         cover = book_cover(book['id'], book_images)
         body = f'<div class="opw-boekintro"><div><h1>{escape(title)} in eenvoudig Nederlands</h1><p class="opv-lead">Lees {escape(title)} in de {NAME}. Kies een hoofdstuk om te beginnen.</p></div><img class="opw-boekillustratie" src="{cover}" width="1536" height="1024" alt=""></div><ol class="opw-hoofdstukken">{links}</ol>'
         write(root / book_path.strip("/") / "index.html", page(
-            f"{title} in eenvoudig Nederlands", f"Lees alle {len(book['chapters'])} hoofdstukken van {title} in de Open Parafrase Weergave. Gratis Bijbeltekst in eenvoudig Nederlands.",
+            f"{title} in eenvoudig Nederlands", f"Lees alle {len(book['chapters'])} hoofdstukken van {title} in Open Woord. Gratis Bijbeltekst in eenvoudig Nederlands.",
             book_path, body, [("Start", "/"), ("Bijbel", "/bijbel/"), (title, book_path)],
             reader_path=chapter_path(book, book['chapters'][0]),
             image=cover, image_alt=f"Beeld bij {title}"))
@@ -611,7 +611,7 @@ Hoofdstukken staan op `/bijbel/BOEK/NUMMER.html`, met dezelfde tekst als platte 
             attributes = ' data-ethiopic-books hidden' if group == 'ET' else ''
             sections.append(f'<section aria-labelledby="groep-{group}"{attributes}><h2 id="groep-{group}">{label}</h2><ul class="opw-boeken">{links}</ul></section>')
     body = f'<h1>De Bijbel in eenvoudig Nederlands</h1><p class="opv-lead">Lees de {NAME}. Kies een boek en daarna een hoofdstuk.</p>{"".join(sections)}'
-    write(root / "bijbel/index.html", page("Alle Bijbelboeken in eenvoudig Nederlands", f"Lees de Bijbel gratis in eenvoudig Nederlands: {len(books)} boeken en {len(sequence)} hoofdstukken. Open Parafrase Weergave.", "/bijbel/", body, [("Start", "/"), ("Bijbel", "/bijbel/")]))
+    write(root / "bijbel/index.html", page("Alle Bijbelboeken in eenvoudig Nederlands", f"Lees de Bijbel gratis in eenvoudig Nederlands: {len(books)} boeken en {len(sequence)} hoofdstukken. Open Woord.", "/bijbel/", body, [("Start", "/"), ("Bijbel", "/bijbel/")]))
     guide += f'''\n## Verwante bronnen
 - [Open Vertaling](https://openvertaling.nl/llms.txt): voor wie een meer woordelijke weergave wil lezen; de herziene Statenvertaling met kanttekeningen, ook als [Markdown](https://openvertaling.nl/markdown/index.md).
 - [Open Gods Word](https://opengodsword.com/wiki.html): Bijbelachtergrond en broninformatie.

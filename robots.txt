@@ -1,4 +1,4 @@
-# robots.txt — Open Parafrase Weergave (open-parafrase-weergave.nl)
+# robots.txt — Open Woord (open-parafrase-weergave.nl)
 # Een vrij beschikbare parafrase van de Bijbel in eenvoudig Nederlands.
 # Zoekmachines én AI-crawlers zijn welkom: deze inhoud mag vrij gevonden,
 # geïndexeerd, geciteerd en hergebruikt worden. De Bijbeltekst is vrij van

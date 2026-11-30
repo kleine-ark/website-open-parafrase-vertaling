@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Open Parafrase Weergave — ontwerplaag ("De Bijbel, gewoon verteld")
+   Open Woord — ontwerplaag ("De Bijbel, gewoon verteld")
    --------------------------------------------------------------------------
    Laadt ná style.css en legt daar de visuele taal van de OPV overheen:
    warm, rustig, één kolom. Zand naast navy en goud, Literata voor de
@@ -384,16 +384,9 @@ html.opv-startscherm .opv-hfst { display: none !important; }
     margin: 0;
 }
 .opw-leesindeling .opw-hoofdstukbeeld img { width: 100%; }
-.opw-leesindeling .opw-sidecar {
-    position: sticky;
-    top: calc(var(--opv-balk-h) + 20px);
-    min-width: 0;
-    max-height: calc(100vh - var(--opv-balk-h) - 36px);
-    overflow: auto;
-    scrollbar-width: thin;
-}
-.opw-leesindeling .opw-sidecar-item { display: none; }
-.opw-leesindeling .opw-sidecar-item.is-active { display: block; }
+/* De rechterkolom scrolt met de tekst mee: alle beelden en alle uitleg van het
+   hoofdstuk staan onder elkaar, in de volgorde van de verzen. */
+.opw-leesindeling .opw-sidecar { min-width: 0; }
 .opw-leeskolom .opw-hoofdstukbeeld { display: block; margin: 24px 0 36px; }
 .opw-leesindeling .opw-leeskolom .opw-hoofdstukbeeld img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 360px) {
@@ -475,16 +468,21 @@ html.opv-startscherm .opv-hfst { display: none !important; }
 :root[data-theme="donker"] #verses-container .opw-lemma-link:hover,
 :root[data-theme="donker"] #verses-container .opw-lemma-link:focus-visible { color: var(--opv-link); }
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
-    .opw-leesindeling .opw-sidecar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
-    .opw-sidecar > * { grid-column: 1 / -1; }
-    .opw-sidecar > .opw-chapter-map { grid-column: 1; grid-row: 1; }
-    .opw-sidecar > .opw-hoofdstukbeeld { grid-column: 2; grid-row: 1; min-width: 0; }
-    .opw-sidecar > .opw-definition-image { display: block; grid-column: 2; grid-row: 1; }
-    .opw-sidecar.toont-begripbeeld > .opw-hoofdstukbeeld { display: none; }
-    .opw-sidecar.zonder-kaart > .opw-definition-image { grid-column: 1; }
-    .opw-sidecar.zonder-kaart > .opw-hoofdstukbeeld { grid-column: 1; }
-    .opw-leesindeling .opw-hoofdstukbeeld img { aspect-ratio: 1; height: auto; object-fit: cover; }
+    .opw-leesindeling .opw-sidecar { display: flex; flex-direction: column; gap: 24px; }
+    .opw-sidecar > .opw-chapter-map { max-width: 360px; }
+    .opw-sidecar > .opw-definition-image { display: block; }
+    .opw-leesindeling .opw-hoofdstukbeeld img { aspect-ratio: auto; height: auto; object-fit: contain; }
+    .opw-sidecar:has(> .opw-uitleg-kaart) > .opw-word-explanation { display: none; }
     .opw-sidecar .opw-word-explanation { order: 0; }
+    .opw-uitleg-kaart { padding-left: 12px; border-left: 3px solid var(--opv-line); font: 400 15px/1.5 var(--opv-sans); }
+    .opw-uitleg-kaart.is-huidig { border-left-color: var(--opv-accent-ink); }
+    .opw-uitleg-kaart h2 { margin: 0 0 4px; color: var(--opv-kop); font: 600 16px/1.4 var(--opv-sans); }
+    .opw-uitleg-kaart h2 a { color: inherit; }
+    .opw-uitleg-kaart p { margin: 0; }
+    .opw-uitleg-kaart figure { margin: 10px 0 0; }
+    .opw-uitleg-kaart img { display: block; width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; }
+    .opw-uitleg-kaart figcaption { margin-top: 6px; color: var(--opv-muted); font: 400 13px/1.4 var(--opv-sans); }
+    .opw-uitleg-bron { order: 100000; margin: 0; }
     .opw-sidecar .opw-grondkaart { order: 1; }
     .opw-sidecar .opw-background { order: 2; }
 }
@@ -1109,6 +1107,7 @@ body.dyslexia-mode .opv-voorbeeld { font-family: var(--opv-sans); font-size: cal
 .opv-pagina { max-width: 40em; margin: 0 auto; padding: 56px 24px 24px; font-size: 18px; line-height: 1.7; color: var(--opv-ink); }
 .opv-pagina .opv-boven { margin: 0 0 10px; font: 500 13px/1.4 var(--opv-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--opv-accent-ink); }
 .opv-pagina h1 { margin: 0 0 16px; font: 500 46px/1.1 var(--opv-serif); letter-spacing: -.01em; color: var(--opv-kop); }
+.opv-pagina .opv-voorheen { margin: -10px 0 18px; font: italic 400 18px/1.4 var(--opv-serif); color: var(--opv-ink-soft); }
 .opv-pagina .opv-lead { margin: 18px 0 8px; font: 400 21px/1.65 var(--opv-serif); color: var(--opv-ink); }
 .opv-pagina h2 {
     display: flex; align-items: center; gap: .6em;

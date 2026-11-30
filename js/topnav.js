@@ -1,4 +1,4 @@
-/* Open Parafrase Weergave — gedeelde bovenbalk (shared nav).
+/* Open Woord — gedeelde bovenbalk (shared nav).
  * Gebruik: laad /js/auth-bootstrap.js als module in de head; plaats
  * <nav id="topnav"></nav> in de body en laad dit script er direct na.
  * Injecteert de canonieke balk (merk, links, zoekbalk, thema-knop, auth-slot, hamburger)
@@ -25,7 +25,7 @@
     var ZUSTERSITES = [
         ['ov', 'https://openvertaling.nl/', 'data-ov-href', 'Open Vertaling'],
         ['ogw', 'https://opengodsword.com/', 'data-ogw-href', 'Open Gods Word'],
-        ['opv', 'https://open-parafrase-weergave.nl/', 'data-opv-href', 'Open Parafrase Weergave']
+        ['opv', 'https://open-parafrase-weergave.nl/', 'data-opv-href', 'Open Woord']
     ];
     var ZUSTERSTIJL = [
         '.ka-fam { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px;',
@@ -101,8 +101,8 @@
         return;
     }
 
-    var LOGO = '<img class="opw-logo opw-logo--dark" src="/images/branding/open-parafrase-weergave-logo-horizontal.svg?v=20261024" alt="Open Parafrase Weergave" width="238" height="70" fetchpriority="high">' +
-        '<img class="opw-logo opw-logo--light" src="/images/branding/open-parafrase-weergave-logo-horizontal-light.svg?v=20261024" alt="" width="238" height="70">';
+    var LOGO = '<img class="opw-logo opw-logo--dark" src="/images/branding/open-parafrase-weergave-logo-horizontal.svg?v=20261130" alt="Open Woord" width="238" height="70" fetchpriority="high">' +
+        '<img class="opw-logo opw-logo--light" src="/images/branding/open-parafrase-weergave-logo-horizontal-light.svg?v=20261130" alt="" width="238" height="70">';
     var PIJL = '<span class="opv-ext" aria-hidden="true">&#8599;</span>';
     var lezer = document.body.classList.contains('opv-lezerpagina');
 
@@ -110,7 +110,7 @@
     nav.setAttribute('aria-label', 'Hoofdmenu');
     nav.innerHTML =
         '<div class="opv-balk">' +
-            '<a class="topnav-brand-link opv-merk" href="index.html" aria-label="Open Parafrase Weergave, naar de startpagina">' + LOGO +
+            '<a class="topnav-brand-link opv-merk" href="index.html" aria-label="Open Woord, naar de startpagina">' + LOGO +
             '</a>' +
             (lezer ? '<button type="button" class="opv-hfst" id="opv-hfst" aria-label="Kies boek en hoofdstuk" aria-haspopup="dialog">' +
                 '<span class="mp-label">Kies een boek</span>' +
