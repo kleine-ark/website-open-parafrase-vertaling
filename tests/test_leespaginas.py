@@ -295,7 +295,7 @@ def test_platte_tekst_en_koppen_gebruiken_de_standaard_godsnaam():
 
 def test_statische_verzen_gebruiken_de_standaard_godsnaam():
     module = builder()
-    assert module.verse_html({'tekst': 'De HEERE God sprak. De Heere hoorde.'}) == 'YHWH God sprak.<br>De Heere hoorde.<br>'
+    assert module.verse_html({'tekst': 'De HEERE God sprak. De Heere hoorde.'}) == 'God YHWH sprak.<br>De Heere hoorde.<br>'
     assert module.verse_html({'tekst': 'de HEERE sprak', 'html': '<span class="god-speaks">de HEERE sprak</span>'}) == '<span class="god-speaks">YHWH sprak</span>'
 
 

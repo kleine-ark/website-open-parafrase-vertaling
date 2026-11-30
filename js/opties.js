@@ -667,7 +667,8 @@ const Opties = {
      * Een eigen optie, omdat de OPV een andere brontekst heeft dan de OV.
      *
      * "de HEERE" wordt de naam zonder lidwoord, zodat "van de HEERE" vanzelf
-     * "van JAHWEH" wordt en "De HEERE God maakte" "JAHWEH God maakte".
+     * "van JAHWEH" wordt. "De HEERE God maakte" wordt "God JAHWEH maakte",
+     * dezelfde volgorde als de Open Vertaling.
      * "Heere" (Adonai, of Jezus in het NT) is een ander woord en blijft staan.
      */
     transformOPV(html) {
@@ -676,6 +677,7 @@ const Opties = {
         let out = html;
         if (naam) {
             out = this._replaceOutsideTags(out, [
+                [/\b(?:(?:[Dd]e|DE) )?HEERE God\b/g, 'God ' + naam],
                 [/\b(?:[Dd]e|DE) HEERE\b/g, naam],
                 [/\bHEERE\b/g, naam],
             ]);

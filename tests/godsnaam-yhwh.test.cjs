@@ -60,7 +60,7 @@ test('de keuze YHWH vervangt HEERE in de Open Parafrase, maar niet Heere', () =>
     current.state.godsnaamOPV = 'yhwh';
     assert.equal(
         current.transformOPV('De HEERE God maakte de mens, en de Heere zag het'),
-        'YHWH God maakte de mens, en de Heere zag het'
+        'God YHWH maakte de mens, en de Heere zag het'
     );
     assert.equal(current.transformOPV('het woord van de HEERE'), 'het woord van YHWH');
 });
@@ -99,7 +99,7 @@ test('YHWH is de standaard voor beide leesedities', () => {
     assert.equal(current.DEFAULTS.godsnaam, 'yhwh');
     assert.equal(current.DEFAULTS.godsnaamOPV, 'yhwh');
     assert.equal(current.transformOV('God JAHWEH sprak tot JAHWEH', 'OT'), 'God YHWH sprak tot YHWH');
-    assert.equal(current.transformOPV('De HEERE God sprak, de Heere hoorde'), 'YHWH God sprak, de Heere hoorde');
+    assert.equal(current.transformOPV('De HEERE God sprak, de Heere hoorde'), 'God YHWH sprak, de Heere hoorde');
 });
 
 test('een bewaarde Godsnaam-keuze blijft behouden', () => {

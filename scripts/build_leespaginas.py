@@ -249,6 +249,7 @@ def page(title: str, description: str, path: str, body: str, crumbs: list[tuple[
 
 def default_godsnaam(text: str) -> str:
     """Volg de standaard Godsnaam van de lezer zonder de broneditie te wijzigen."""
+    text = re.sub(r"\b(?:(?:[Dd]e|DE) )?HEERE God\b", "God YHWH", text)
     return re.sub(r"\bHEERE\b", "YHWH", re.sub(r"\b(?:[Dd]e|DE) HEERE\b", "YHWH", text))
 
 
