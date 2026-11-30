@@ -19,7 +19,7 @@
     /* === Zustersites: gelijk in de drie sites (OV, OGW, OPV) ===============
        Eén strook boven de navigatie, met de drie sites in dezelfde volgorde en
        de eigen site goud onderstreept. Dit blok staat letterlijk gelijk in
-       js/topnav.js van de Open Vertaling, Open Gods Woord en de Open Parafrase
+       js/topnav.js van de Open Vertaling, Open Gods Woord en Open Woord
        Weergave, met zijn eigen opmaak en lettertype; pas het in alle drie tegelijk
        aan. Lokaal vult sites.js (KASites.vulLinks) de adressen met de poorten. */
     var ZUSTERSITES = [

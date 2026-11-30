@@ -50,6 +50,6 @@ test('de drie sites staan in dezelfde volgorde, de eigen site gemarkeerd', () =>
     }
 });
 
-test('de oude eigen strook van de Open Parafrase is weg', () => {
+test('de oude eigen strook van Open Woord is weg', () => {
     assert.doesNotMatch(bron, /opv-zus/);
 });
