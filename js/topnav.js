@@ -110,7 +110,8 @@
     nav.setAttribute('aria-label', 'Hoofdmenu');
     nav.innerHTML =
         '<div class="opv-balk">' +
-            '<a class="topnav-brand-link opv-merk" href="index.html" aria-label="Open Woord, naar de startpagina">' + LOGO +
+            '<a class="topnav-brand-link opv-merk" href="index.html" aria-label="Open Woord, voorheen Open Parafrase Weergave, naar de startpagina">' +
+                '<span class="opv-merk-blok">' + LOGO + '<span class="opv-merk-voorheen" aria-hidden="true">(voorheen Open Parafrase Weergave)</span></span>' +
             '</a>' +
             (lezer ? '<button type="button" class="opv-hfst" id="opv-hfst" aria-label="Kies boek en hoofdstuk" aria-haspopup="dialog">' +
                 '<span class="mp-label">Kies een boek</span>' +
@@ -121,7 +122,7 @@
                     '<a href="/bijbel/">Alle boeken</a>' +
                     '<a href="/downloads.html">Downloads</a>' +
                     '<a href="/woordenboek.html">Woordenboek</a>' +
-                    '<a href="over-opv.html">Over OPW</a>' +
+                    '<a href="over-opv.html">Over OW</a>' +
                     '<a href="/over-opv.html#comite-van-aanbeveling">Wie steunen dit?</a>' +
                     '<a href="https://opengodsword.com/wiki.html" data-ogw-href="wiki.html" title="Wiki, Bijbelachtergrond en broninformatie op Open Gods Woord">Achtergrond ' + PIJL + '</a>' +
                 '</div>' +

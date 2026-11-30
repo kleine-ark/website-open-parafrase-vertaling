@@ -162,6 +162,9 @@ html { scrollbar-color: var(--opv-sand-line) transparent; }
     color: var(--opv-kop); text-decoration: none;
 }
 .opw-logo { display: block; width: 238px; height: auto; max-width: 100%; flex: none; }
+/* Oude naam onder het woordmerk; het woordmerk begint op 31% van de logobreedte. */
+.opv-merk-blok { display: flex; flex-direction: column; min-width: 0; }
+.opv-merk-voorheen { margin: -16px 0 0 31%; font: 400 11px/1.2 var(--opv-sans); letter-spacing: .01em; color: var(--opv-muted); white-space: nowrap; }
 .opw-logo--light { display: none; }
 :root[data-theme="donker"] .opw-logo--dark { display: none; }
 :root[data-theme="donker"] .opw-logo--light { display: block; }
@@ -479,9 +482,10 @@ html.opv-startscherm .opv-hfst { display: none !important; }
     .opw-uitleg-kaart h2 { margin: 0 0 4px; color: var(--opv-kop); font: 600 16px/1.4 var(--opv-sans); }
     .opw-uitleg-kaart h2 a { color: inherit; }
     .opw-uitleg-kaart p { margin: 0; }
-    .opw-uitleg-kaart figure { margin: 10px 0 0; }
-    .opw-uitleg-kaart img { display: block; width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; }
-    .opw-uitleg-kaart figcaption { margin-top: 6px; color: var(--opv-muted); font: 400 13px/1.4 var(--opv-sans); }
+    .opw-uitleg-kaart { display: flow-root; }
+    .opw-uitleg-kaart figure { float: right; width: 84px; margin: 2px 0 4px 14px; }
+    .opw-uitleg-kaart img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .opw-uitleg-kaart figcaption { display: none; }
     .opw-uitleg-bron { order: 100000; margin: 0; }
     .opw-sidecar .opw-grondkaart { order: 1; }
     .opw-sidecar .opw-background { order: 2; }
@@ -1030,6 +1034,8 @@ body.dyslexia-mode .opv-voorbeeld { font-family: var(--opv-sans); font-size: cal
     .opv-balk { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 6px 0 14px; gap: 6px; }
     .opw-logo { width: 176px; }
     html:not(.opv-startscherm) body.opv-lezerpagina .opw-logo { width: 108px; }
+    html:not(.opv-startscherm) body.opv-lezerpagina .opv-merk-voorheen { display: none; }
+    .opv-merk-voorheen { margin-top: -12px; font-size: 9.5px; }
     .opv-merk { gap: 6px; }
     .opv-merk-naam { display: none; }
     html.opv-startscherm .opv-merk-naam, body:not(.opv-lezerpagina) .opv-merk-naam { display: inline; font-size: 16px; max-width: 140px; }

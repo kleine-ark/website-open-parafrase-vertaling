@@ -272,9 +272,11 @@
                 link.href = detailUrl;
                 heading.append(link);
             } else heading.textContent = entry.woord;
-            card.append(heading, node('p', '', explanationText(entry)));
+            // Het beeld staat klein rechts en de uitleg loopt eromheen.
             const figure = termMedia(entry).querySelector('figure');
+            card.append(heading);
             if (figure) card.append(figure);
+            card.append(node('p', '', explanationText(entry)));
             aside.append(card);
         });
         const [{ book, chapter }] = unique.values();
